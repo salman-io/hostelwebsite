@@ -7,31 +7,139 @@
     <!-- Use Tailwind CSS for a modern, responsive design -->
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        /*
+         * This block contains custom CSS,
+         * simulating a separate 'style.css' file for better organization and maintenance.
+         */
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        
         body {
             font-family: 'Inter', sans-serif;
             background-color: #fffbeb; /* A soft, pale yellow background for a warm feel */
         }
+
+        /* Improved accessibility for interactive elements like buttons */
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #3b82f6; /* A clear blue outline */
+            outline-offset: 2px;
+            border-radius: 8px; /* Match the rounded corners of the elements */
+        }
+
+        /* --- Mobile-Specific Customization Section --- */
+        /*
+         * Add any custom CSS rules here that you want to apply only on mobile devices.
+         * For example, you can adjust font sizes, margins, or other styles.
+         * The max-width: 768px media query targets screens up to the size of a tablet.
+         */
+        @media (max-width: 768px) {
+            /* You could add custom styles here. For example: */
+            /* .your-class-name { font-size: 14px; } */
+        }
     </style>
 </head>
-<body class="min-h-screen flex items-center justify-center p-4">
+<body class="min-h-screen flex flex-col items-center p-4">
+
+    <!-- Mobile-only Header -->
+    <header class="bg-white rounded-xl shadow-md w-full max-w-6xl p-4 lg:hidden mb-4">
+        <h1 class="text-2xl font-bold text-gray-800 text-center">Hostel Gallery</h1>
+    </header>
 
     <!-- Main Container -->
     <div class="bg-white p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-6xl flex flex-col lg:flex-row gap-8">
         
         <!-- Hostel List Section -->
         <div class="lg:w-1/3 p-4">
-            <h1 class="text-3xl font-bold text-gray-800 mb-6">Hostels</h1>
+            <h1 class="text-3xl font-bold text-gray-800 mb-6 hidden lg:block">Hostels</h1>
             <div id="hostel-list" class="flex flex-col gap-4">
-                <!-- Hostel buttons will be injected here by JavaScript -->
+                <!-- Hostel 1 -->
+                <button class="w-full text-left p-4 rounded-lg font-medium text-lg text-gray-700 bg-white border border-gray-300 hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shadow-sm" onclick="showGallery('voyager')">Surya boys Hostel</button>
+                
+                <!-- Hostel 2 -->
+                <button class="w-full text-left p-4 rounded-lg font-medium text-lg text-gray-700 bg-white border border-gray-300 hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shadow-sm" onclick="showGallery('urban-oasis')">Urban Oasis Dorms</button>
+                
+                <!-- Hostel 3 -->
+                <button class="w-full text-left p-4 rounded-lg font-medium text-lg text-gray-700 bg-white border border-gray-300 hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shadow-sm" onclick="showGallery('campus-corner')">The Campus Corner</button>
+                
+                <!-- Hostel 4 -->
+                <button class="w-full text-left p-4 rounded-lg font-medium text-lg text-gray-700 bg-white border border-gray-300 hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shadow-sm" onclick="showGallery('riverside')">Riverside Residence</button>
             </div>
         </div>
 
         <!-- Photo Gallery and Contact Section -->
         <div class="lg:w-2/3 p-4">
             <h2 id="gallery-title" class="text-2xl font-semibold text-gray-700 mb-6">Select a hostel to view photos</h2>
-            <div id="photo-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Photos will be injected here by JavaScript -->
+            
+            <!-- Voyager Hostel Gallery (initially hidden) -->
+            <div id="voyager-gallery" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <!-- Updated to a local file path -->
+                    <img src="suryahostel-1.jpeg" alt="The Voyager Hostel Photo 1" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <!-- Updated to a local file path -->
+                    <img src="suryahostel-2.jpeg" alt="The Voyager Hostel Photo 2" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <!-- Updated to a local file path -->
+                    <img src="suryahostel-3.jpeg" alt="The Voyager Hostel Photo 3" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <!-- Updated to a local file path -->
+                    <img src="suryahostel-4.jpeg" alt="The Voyager Hostel Photo 4" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+            </div>
+
+            <!-- Urban Oasis Dorms Gallery (initially hidden) -->
+            <div id="urban-oasis-gallery" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/10b981/ffffff?text=Oasis+1" alt="Urban Oasis Dorms Photo 1" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/10b981/ffffff?text=Oasis+2" alt="Urban Oasis Dorms Photo 2" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/10b981/ffffff?text=Oasis+3" alt="Urban Oasis Dorms Photo 3" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/10b981/ffffff?text=Oasis+4" alt="Urban Oasis Dorms Photo 4" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+            </div>
+
+            <!-- Campus Corner Gallery (initially hidden) -->
+            <div id="campus-corner-gallery" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/f59e0b/ffffff?text=Campus+1" alt="The Campus Corner Photo 1" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/f59e0b/ffffff?text=Campus+2" alt="The Campus Corner Photo 2" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+            </div>
+            
+            <!-- Riverside Residence Gallery (initially hidden) -->
+            <div id="riverside-gallery" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/ef4444/ffffff?text=Riverside+1" alt="Riverside Residence Photo 1" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/ef4444/ffffff?text=Riverside+2" alt="Riverside Residence Photo 2" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
+                <div class="relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105">
+                    <img src="https://placehold.co/600x400/ef4444/ffffff?text=Riverside+3" alt="Riverside Residence Photo 3" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                </div>
             </div>
             
             <!-- Common Contact Details Section - Now placed below the gallery -->
@@ -51,114 +159,23 @@
     </div>
     
     <script>
-        // Data for the hostels and their images
-        const hostels = [
-            {
-                name: "The Voyager Hostel",
-                images: [
-                    "https://placehold.co/600x400/2563eb/ffffff?text=Voyager+1",
-                    "https://placehold.co/600x400/2563eb/ffffff?text=Voyager+2",
-                    "https://placehold.co/600x400/2563eb/ffffff?text=Voyager+3"
-                ]
-            },
-            {
-                name: "Urban Oasis Dorms",
-                images: [
-                    "https://placehold.co/600x400/10b981/ffffff?text=Oasis+1",
-                    "https://placehold.co/600x400/10b981/ffffff?text=Oasis+2",
-                    "https://placehold.co/600x400/10b981/ffffff?text=Oasis+3",
-                    "https://placehold.co/600x400/10b981/ffffff?text=Oasis+4",
-                ]
-            },
-            {
-                name: "The Campus Corner",
-                images: [
-                    "https://placehold.co/600x400/f59e0b/ffffff?text=Campus+1",
-                    "https://placehold.co/600x400/f59e0b/ffffff?text=Campus+2",
-                ]
-            },
-            {
-                name: "Riverside Residence",
-                images: [
-                    "https://placehold.co/600x400/ef4444/ffffff?text=Riverside+1",
-                    "https://placehold.co/600x400/ef4444/ffffff?text=Riverside+2",
-                    "https://placehold.co/600x400/ef4444/ffffff?text=Riverside+3"
-                ]
-            },
-        ];
-
-        // Get DOM elements
-        const hostelListDiv = document.getElementById('hostel-list');
-        const photoGalleryDiv = document.getElementById('photo-gallery');
-        const galleryTitle = document.getElementById('gallery-title');
-
-        let activeHostelButton = null;
-
-        /**
-         * Renders the list of hostel buttons.
-         */
-        function renderHostelList() {
-            hostels.forEach((hostel, index) => {
-                const button = document.createElement('button');
-                button.textContent = hostel.name;
-                // Updated styling for buttons to be cleaner and more professional
-                button.className = "w-full text-left p-4 rounded-lg font-medium text-lg text-gray-700 bg-white border border-gray-300 hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shadow-sm";
-                
-                // Add click event listener to each button
-                button.addEventListener('click', () => {
-                    displayHostelPhotos(hostel, button);
-                });
-                
-                hostelListDiv.appendChild(button);
+        function showGallery(hostelId) {
+            // Get all gallery divs
+            const allGalleries = document.querySelectorAll('[id$="-gallery"]');
+            
+            // Hide all galleries
+            allGalleries.forEach(gallery => {
+                gallery.classList.add('hidden');
+                gallery.classList.remove('grid');
             });
-        }
-
-        /**
-         * Displays the photos for a selected hostel.
-         * @param {Object} hostel - The hostel object containing name and images.
-         * @param {HTMLElement} button - The button element that was clicked.
-         */
-        function displayHostelPhotos(hostel, button) {
-            // Clear previous photos
-            photoGalleryDiv.innerHTML = '';
-
-            // Update the gallery title
-            galleryTitle.textContent = `${hostel.name} Photos`;
-
-            // Add 'active' class to the current button and remove from the previous one
-            if (activeHostelButton) {
-                activeHostelButton.classList.remove('bg-blue-500', 'text-white', 'hover:bg-blue-600');
-                activeHostelButton.classList.add('bg-white', 'border', 'border-gray-300', 'text-gray-700', 'hover:bg-gray-100');
+            
+            // Show the selected gallery
+            const selectedGallery = document.getElementById(hostelId + '-gallery');
+            if (selectedGallery) {
+                selectedGallery.classList.remove('hidden');
+                selectedGallery.classList.add('grid');
             }
-            button.classList.remove('bg-white', 'border', 'border-gray-300', 'text-gray-700', 'hover:bg-gray-100');
-            button.classList.add('bg-blue-500', 'text-white', 'hover:bg-blue-600');
-            activeHostelButton = button;
-
-            // Create and append image elements
-            hostel.images.forEach(imageUrl => {
-                const imgContainer = document.createElement('div');
-                imgContainer.className = "relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105";
-
-                const img = document.createElement('img');
-                img.src = imageUrl;
-                img.alt = `Photo of ${hostel.name}`;
-                img.className = "w-full h-auto object-cover";
-
-                // Add a simple overlay on hover for a nice effect
-                const overlay = document.createElement('div');
-                overlay.className = "absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300";
-                
-                imgContainer.appendChild(img);
-                imgContainer.appendChild(overlay);
-                photoGalleryDiv.appendChild(imgContainer);
-            });
         }
-
-        // Initial rendering of the hostel list when the page loads
-        document.addEventListener('DOMContentLoaded', () => {
-            renderHostelList();
-        });
     </script>
-
 </body>
 </html>
