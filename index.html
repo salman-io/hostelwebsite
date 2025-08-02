@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Gallery</title>
+    <!-- Use Tailwind CSS for a modern, responsive design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fffbeb; /* A soft, pale yellow background for a warm feel */
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+
+    <!-- Main Container -->
+    <div class="bg-white p-6 md:p-8 rounded-xl shadow-2xl w-full max-w-6xl flex flex-col lg:flex-row gap-8">
+        
+        <!-- Hostel List Section -->
+        <div class="lg:w-1/3 p-4">
+            <h1 class="text-3xl font-bold text-gray-800 mb-6">Hostels</h1>
+            <div id="hostel-list" class="flex flex-col gap-4">
+                <!-- Hostel buttons will be injected here by JavaScript -->
+            </div>
+        </div>
+
+        <!-- Photo Gallery Section -->
+        <div class="lg:w-2/3 p-4">
+            <h2 id="gallery-title" class="text-2xl font-semibold text-gray-700 mb-6">Select a hostel to view photos</h2>
+            <div id="photo-gallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Photos will be injected here by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Data for the hostels and their images
+        const hostels = [
+            {
+                name: "The Voyager Hostel",
+                images: [
+                    "https://placehold.co/600x400/2563eb/ffffff?text=Voyager+1",
+                    "https://placehold.co/600x400/2563eb/ffffff?text=Voyager+2",
+                    "https://placehold.co/600x400/2563eb/ffffff?text=Voyager+3"
+                ]
+            },
+            {
+                name: "Urban Oasis Dorms",
+                images: [
+                    "https://placehold.co/600x400/10b981/ffffff?text=Oasis+1",
+                    "https://placehold.co/600x400/10b981/ffffff?text=Oasis+2",
+                    "https://placehold.co/600x400/10b981/ffffff?text=Oasis+3",
+                    "https://placehold.co/600x400/10b981/ffffff?text=Oasis+4",
+                ]
+            },
+            {
+                name: "The Campus Corner",
+                images: [
+                    "https://placehold.co/600x400/f59e0b/ffffff?text=Campus+1",
+                    "https://placehold.co/600x400/f59e0b/ffffff?text=Campus+2",
+                ]
+            },
+            {
+                name: "Riverside Residence",
+                images: [
+                    "https://placehold.co/600x400/ef4444/ffffff?text=Riverside+1",
+                    "https://placehold.co/600x400/ef4444/ffffff?text=Riverside+2",
+                    "https://placehold.co/600x400/ef4444/ffffff?text=Riverside+3"
+                ]
+            },
+        ];
+
+        // Get DOM elements
+        const hostelListDiv = document.getElementById('hostel-list');
+        const photoGalleryDiv = document.getElementById('photo-gallery');
+        const galleryTitle = document.getElementById('gallery-title');
+
+        let activeHostelButton = null;
+
+        /**
+         * Renders the list of hostel buttons.
+         */
+        function renderHostelList() {
+            hostels.forEach((hostel, index) => {
+                const button = document.createElement('button');
+                button.textContent = hostel.name;
+                // Updated styling for buttons to be cleaner and more professional
+                button.className = "w-full text-left p-4 rounded-lg font-medium text-lg text-gray-700 bg-white border border-gray-300 hover:bg-gray-100 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 shadow-sm";
+                
+                // Add click event listener to each button
+                button.addEventListener('click', () => {
+                    displayHostelPhotos(hostel, button);
+                });
+                
+                hostelListDiv.appendChild(button);
+            });
+        }
+
+        /**
+         * Displays the photos for a selected hostel.
+         * @param {Object} hostel - The hostel object containing name and images.
+         * @param {HTMLElement} button - The button element that was clicked.
+         */
+        function displayHostelPhotos(hostel, button) {
+            // Clear previous photos
+            photoGalleryDiv.innerHTML = '';
+
+            // Update the gallery title
+            galleryTitle.textContent = `${hostel.name} Photos`;
+
+            // Add 'active' class to the current button and remove from the previous one
+            if (activeHostelButton) {
+                activeHostelButton.classList.remove('bg-blue-500', 'text-white', 'hover:bg-blue-600');
+                activeHostelButton.classList.add('bg-white', 'border', 'border-gray-300', 'text-gray-700', 'hover:bg-gray-100');
+            }
+            button.classList.remove('bg-white', 'border', 'border-gray-300', 'text-gray-700', 'hover:bg-gray-100');
+            button.classList.add('bg-blue-500', 'text-white', 'hover:bg-blue-600');
+            activeHostelButton = button;
+
+            // Create and append image elements
+            hostel.images.forEach(imageUrl => {
+                const imgContainer = document.createElement('div');
+                imgContainer.className = "relative group rounded-lg overflow-hidden shadow-md transform transition-transform duration-300 hover:scale-105";
+
+                const img = document.createElement('img');
+                img.src = imageUrl;
+                img.alt = `Photo of ${hostel.name}`;
+                img.className = "w-full h-auto object-cover";
+
+                // Add a simple overlay on hover for a nice effect
+                const overlay = document.createElement('div');
+                overlay.className = "absolute inset-0 bg-black bg-opacity-20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300";
+                
+                imgContainer.appendChild(img);
+                imgContainer.appendChild(overlay);
+                photoGalleryDiv.appendChild(imgContainer);
+            });
+        }
+
+        // Initial rendering of the hostel list when the page loads
+        document.addEventListener('DOMContentLoaded', () => {
+            renderHostelList();
+        });
+    </script>
+
+</body>
+</html>
